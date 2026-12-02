@@ -5,76 +5,355 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="tuanlocmod - Website giới thiệu ứng dụng và trò chơi.">
+<meta name="description" content="tuanlocmod - Website giới thiệu ứng dụng và trò chơi">
 <title>tuanlocmod</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff;color:#222;overflow-x:hidden}
-#rainCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #222;
+    overflow-x: hidden;
+}
+
+/* HIỆU ỨNG MƯA */
+#rainCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
 
 /* LOADING */
-#loadingScreen{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column}
-.loader{width:130px;height:130px;position:relative}
-.loader svg{width:130px;height:130px;transform:rotate(-90deg)}
-.loader circle{fill:none;stroke-width:7}
-.track{stroke:#e8e8e8}
-.progress{stroke:#1685ff;stroke-linecap:round;stroke-dasharray:345;stroke-dashoffset:345}
-.loader img{position:absolute;width:75px;height:75px;object-fit:cover;border-radius:50%;top:27px;left:27px}
-#loadingPercent{margin-top:18px;color:#1685ff;font-size:23px;font-weight:bold}
-.loading-text{margin-top:10px;font-size:13px;color:#777;letter-spacing:2px}
+#loadingScreen {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.loader {
+    width: 140px;
+    height: 140px;
+    position: relative;
+}
+
+.loader svg {
+    width: 140px;
+    height: 140px;
+    transform: rotate(-90deg);
+}
+
+.loader circle {
+    fill: none;
+    stroke-width: 7;
+}
+
+.track {
+    stroke: #e8e8e8;
+}
+
+.progress {
+    stroke: #1685ff;
+    stroke-linecap: round;
+    stroke-dasharray: 345;
+    stroke-dashoffset: 345;
+}
+
+.loader img {
+    position: absolute;
+    width: 82px;
+    height: 82px;
+    object-fit: cover;
+    border-radius: 50%;
+    top: 29px;
+    left: 29px;
+}
+
+#loadingPercent {
+    margin-top: 18px;
+    color: #1685ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.loading-text {
+    margin-top: 10px;
+    font-size: 13px;
+    color: #777;
+    letter-spacing: 2px;
+}
 
 /* ĐỒNG HỒ */
-.clock-box{position:fixed;top:12px;left:12px;z-index:100;background:rgba(22,133,255,.08);border:1px solid #1685ff;border-radius:12px;padding:8px 12px;text-align:center}
-.clock-time{color:#1685ff;font-size:17px;font-weight:bold}
-.clock-date{color:#555;font-size:10px;margin-top:3px}
+.clock-box {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    background: rgba(22,133,255,.08);
+    border: 1px solid #1685ff;
+    border-radius: 12px;
+    padding: 8px 12px;
+    text-align: center;
+}
+
+.clock-time {
+    color: #1685ff;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.clock-date {
+    color: #555;
+    font-size: 10px;
+    margin-top: 3px;
+}
 
 /* TRANG CHÍNH */
-#mainContent{display:none;position:relative;z-index:1;opacity:0;transition:opacity .8s ease}
-#mainContent.visible{display:block;opacity:1}
-.container{width:92%;max-width:900px;margin:75px auto 30px}
+#mainContent {
+    display: none;
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    transition: opacity .8s ease;
+}
+
+#mainContent.visible {
+    display: block;
+    opacity: 1;
+}
+
+.container {
+    width: 92%;
+    max-width: 900px;
+    margin: 85px auto 30px;
+}
 
 /* GIỚI THIỆU */
-.hero-profile{text-align:center;padding:30px 15px;background:#fff;border:1px solid #e8e8e8;border-radius:20px;box-shadow:0 5px 20px rgba(0,0,0,.04)}
-.hero-avatar{width:115px;height:115px;object-fit:cover;border-radius:50%;border:4px solid #1685ff}
-.hero-profile h2{font-size:22px;margin-top:12px;color:#1685ff}
-.hero-profile .hi{font-size:16px;color:#777;margin-top:22px}
-.hero-profile h1{font-size:36px;margin-top:8px;color:#1685ff;display:flex;align-items:center;justify-content:center;gap:7px}
-.verified-icon{width:23px;height:23px;object-fit:contain}
-.scroll-text{margin-top:17px;color:#777;font-size:14px}
-.hero-stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin:28px 0}
-.hero-stats div{display:flex;flex-direction:column;gap:6px}
-.hero-stats strong{font-size:22px;color:#1685ff}
-.hero-stats span{font-size:12px;color:#777}
-.hero-button{display:inline-block;background:#1685ff;color:white;text-decoration:none;padding:12px 35px;border-radius:9px;font-weight:bold}
+.hero-profile {
+    text-align: center;
+    padding: 30px 15px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
 
-/* ỨNG DỤNG */
-.section-title{text-align:center;color:#1685ff;margin:28px 0 18px;font-size:21px}
-.card-grid{display:flex;flex-direction:column;gap:15px}
-.app-card{width:100%;background:#fff;border:1px solid #e5e5e5;border-radius:14px;padding:20px;box-shadow:0 4px 13px rgba(0,0,0,.04);transition:.25s}
-.app-card:hover{border-color:#1685ff;box-shadow:0 5px 18px rgba(22,133,255,.12)}
-.app-card h3{font-size:19px;color:#1685ff;margin-bottom:12px}
-.app-card p{color:#777;font-size:13px;line-height:1.7;margin-bottom:10px}
-.download-btn{display:block;width:100%;padding:12px;background:#1685ff;color:white!important;text-align:center;text-decoration:none;border:none;border-radius:9px;font-size:14px;font-weight:bold;cursor:pointer}
-.download-btn:hover{background:#006bd6}
+.hero-avatar {
+    width: 125px;
+    height: 125px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #1685ff;
+}
+
+.hero-profile h2 {
+    font-size: 22px;
+    margin-top: 12px;
+    color: #1685ff;
+}
+
+.hero-profile .hi {
+    font-size: 16px;
+    color: #777;
+    margin-top: 22px;
+}
+
+.hero-profile h1 {
+    font-size: 35px;
+    margin-top: 8px;
+    color: #1685ff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.verified-icon {
+    width: 23px;
+    height: 23px;
+    object-fit: contain;
+}
+
+.scroll-text {
+    margin-top: 17px;
+    color: #777;
+    font-size: 14px;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin: 28px 0;
+}
+
+.hero-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.hero-stats strong {
+    font-size: 22px;
+    color: #1685ff;
+}
+
+.hero-stats span {
+    font-size: 12px;
+    color: #777;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #1685ff;
+    color: white;
+    text-decoration: none;
+    padding: 12px 35px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+/* DANH SÁCH ỨNG DỤNG */
+.section-title {
+    text-align: center;
+    color: #1685ff;
+    margin: 30px 0 18px;
+    font-size: 21px;
+}
+
+.card-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.app-card {
+    width: 100%;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 4px 13px rgba(0,0,0,.04);
+    transition: .25s;
+}
+
+.app-card:hover {
+    border-color: #1685ff;
+    box-shadow: 0 5px 18px rgba(22,133,255,.12);
+}
+
+.app-card h3 {
+    font-size: 19px;
+    color: #1685ff;
+    margin-bottom: 12px;
+}
+
+.app-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+/* NÚT TẢI */
+.download-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: #1685ff;
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.download-btn:hover {
+    background: #006bd6;
+}
 
 /* TIKTOK */
-.choices{display:none;margin-top:15px;padding-top:12px;border-top:1px solid #e5e5e5}
-.choices.show{display:block}
-.choices p{margin-bottom:10px}
-.choices .download-btn{margin-bottom:15px}
+.choices {
+    display: none;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.choices.show {
+    display: block;
+}
+
+.choices p {
+    margin: 12px 0 8px;
+}
 
 /* DISCORD */
-.discord{margin-top:25px;padding:22px;background:#f3f8ff;border:1px solid #d9eaff;border-radius:15px;text-align:center}
-.discord h2{color:#1685ff;margin-bottom:10px;font-size:20px}
-.discord p{color:#666;font-size:13px;margin-bottom:15px}
-footer{text-align:center;padding:25px 10px;color:#888;font-size:12px}
+.discord {
+    margin-top: 25px;
+    padding: 22px;
+    background: #f3f8ff;
+    border: 1px solid #d9eaff;
+    border-radius: 15px;
+    text-align: center;
+}
 
-@media(max-width:500px){
-.container{width:94%}
-.hero-profile h1{font-size:30px}
-.hero-stats{gap:20px}
-.clock-box{top:8px;left:8px;padding:6px 9px}
+.discord h2 {
+    color: #1685ff;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.discord p {
+    color: #666;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #888;
+    font-size: 12px;
+}
+
+/* ĐIỆN THOẠI */
+@media(max-width:500px) {
+    .container {
+        width: 94%;
+    }
+
+    .hero-profile h1 {
+        font-size: 30px;
+    }
+
+    .hero-stats {
+        gap: 20px;
+    }
+
+    .clock-box {
+        top: 8px;
+        left: 8px;
+        padding: 6px 9px;
+    }
 }
 </style>
 </head>
@@ -89,30 +368,38 @@ footer{text-align:center;padding:25px 10px;color:#888;font-size:12px}
     <div class="clock-date" id="clockDate">Đang tải...</div>
 </div>
 
-<!-- LOADING -->
+<!-- MÀN HÌNH LOADING -->
 <div id="loadingScreen">
+
     <div class="loader">
         <svg viewBox="0 0 120 120">
             <circle class="track" cx="60" cy="60" r="55"></circle>
-            <circle class="progress" id="progressRing" cx="60" cy="60" r="55"></circle>
+            <circle class="progress" id="progressRing"
+                    cx="60" cy="60" r="55"></circle>
         </svg>
-        <img src="avatar.png" alt="Avatar" onerror="this.style.display='none'">
+
+        <img src="avatar.webp" alt="tuanlocmod">
     </div>
+
     <div id="loadingPercent">0%</div>
     <div class="loading-text">LOADING WEBSITE...</div>
+
 </div>
 
 <!-- TRANG CHÍNH -->
 <main id="mainContent">
+
 <div class="container">
 
-    <!-- GIỚI THIỆU TUANLOCMOD -->
+    <!-- GIỚI THIỆU -->
     <section class="hero-profile">
+
         <img class="hero-avatar"
-             src="https://cdn.tumadam.com/files/e8dca0d5-42f5-4d1c-9a5a-c1cad7e5b158.jpeg"
+             src="avatar.webp"
              alt="tuanlocmod">
 
         <h2>tuanlocmod</h2>
+
         <p class="hi">Hi, I am</p>
 
         <h1>
@@ -122,197 +409,315 @@ footer{text-align:center;padding:25px 10px;color:#888;font-size:12px}
                  alt="Verified">
         </h1>
 
-        <p class="scroll-text">Scroll down to explore 👇</p>
+        <p class="scroll-text">
+            Scroll down to explore 👇
+        </p>
 
         <div class="hero-stats">
-            <div><strong>500M+</strong><span>Lượt tải</span></div>
-            <div><strong>2026</strong><span>Cập nhật</span></div>
-            <div><strong>#1</strong><span>iOS</span></div>
+
+            <div>
+                <strong>500M+</strong>
+                <span>Lượt tải</span>
+            </div>
+
+            <div>
+                <strong>2026</strong>
+                <span>Cập nhật</span>
+            </div>
+
+            <div>
+                <strong>#1</strong>
+                <span>iOS</span>
+            </div>
+
         </div>
 
-        <a href="#apps" class="hero-button">Tải Game</a>
+        <a href="#apps" class="hero-button">
+            Tải Game
+        </a>
+
     </section>
 
-    <h2 class="section-title" id="apps">DANH SÁCH ỨNG DỤNG</h2>
+    <!-- ỨNG DỤNG -->
+    <h2 class="section-title" id="apps">
+        DANH SÁCH ỨNG DỤNG
+    </h2>
 
     <div class="card-grid">
 
-        <!-- ROBLOX - GIỮ NGUYÊN DELTA VN -->
+        <!-- ROBLOX -->
         <div class="app-card">
+
             <h3>DELTA VN</h3>
-            <p>Mở liên kết Delta VN dành cho Roblox.</p>
+
+            <p>
+                Mở liên kết Delta VN dành cho Roblox.
+            </p>
+
             <a class="download-btn"
                href="https://ipas.cc/52m43k"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
                 TẢI XUỐNG
             </a>
+
         </div>
 
         <!-- AVO ESP -->
         <div class="app-card">
+
             <h3>AVO ESP</h3>
+
             <p>Thông tin ứng dụng AVO ESP.</p>
-            <button class="download-btn" onclick="showUpdate()">TẢI XUỐNG</button>
+
+            <button class="download-btn" onclick="showUpdate()">
+                TẢI XUỐNG
+            </button>
+
         </div>
 
         <!-- AOV MOD -->
         <div class="app-card">
+
             <h3>AOV MOD</h3>
+
             <p>Phiên bản AOV Mod.</p>
-            <button class="download-btn" onclick="showUpdate()">TẢI XUỐNG</button>
+
+            <button class="download-btn" onclick="showUpdate()">
+                TẢI XUỐNG
+            </button>
+
         </div>
 
         <!-- AOV CHEAT -->
         <div class="app-card">
+
             <h3>AOV CHEAT</h3>
+
             <p>Thông tin phiên bản AOV.</p>
-            <button class="download-btn" onclick="showUpdate()">TẢI XUỐNG</button>
+
+            <button class="download-btn" onclick="showUpdate()">
+                TẢI XUỐNG
+            </button>
+
         </div>
 
         <!-- GTIKTOK -->
         <div class="app-card">
+
             <h3>GTIKTOK</h3>
-            <p>Chọn phiên bản phù hợp với thiết bị của bạn.</p>
+
+            <p>
+                Chọn phiên bản phù hợp với thiết bị của bạn.
+            </p>
 
             <button class="download-btn"
-                    onclick="toggleChoices('tiktokChoices',this)">
+                    onclick="toggleChoices('tiktokChoices', this)">
                 XEM CÁC PHIÊN BẢN
             </button>
 
             <div class="choices" id="tiktokChoices">
 
                 <p><strong>GTikTok iOS</strong></p>
+
                 <a class="download-btn"
                    href="https://ipas.cc/r7hbjm"
-                   target="_blank" rel="noopener">
+                   target="_blank"
+                   rel="noopener">
                     TẢI XUỐNG iOS
                 </a>
 
                 <p><strong>GTikTok Android</strong></p>
+
                 <a class="download-btn"
                    href="https://ipas.cc/f5rh4b"
-                   target="_blank" rel="noopener">
+                   target="_blank"
+                   rel="noopener">
                     TẢI XUỐNG ANDROID
                 </a>
 
             </div>
+
         </div>
 
     </div>
 
     <!-- DISCORD -->
     <section class="discord">
+
         <h2>THAM GIA DISCORD</h2>
-        <p>Tham gia máy chủ Discord để theo dõi thông tin và cập nhật mới.</p>
+
+        <p>
+            Tham gia máy chủ Discord để theo dõi
+            thông tin và cập nhật mới.
+        </p>
+
         <a class="download-btn"
            href="https://discord.gg/ahbN5MSFzF"
-           target="_blank" rel="noopener">
+           target="_blank"
+           rel="noopener">
             JOIN DISCORD
         </a>
+
     </section>
 
-    <footer>© 2026 tuanlocmod. All rights reserved.</footer>
+    <footer>
+        © 2026 tuanlocmod. All rights reserved.
+    </footer>
 
 </div>
 </main>
 
 <script>
-// LOADING 0% - 100%
+
+/* LOADING 0% - 100% */
 let percent = 0;
-const loadingScreen = document.getElementById("loadingScreen");
-const mainContent = document.getElementById("mainContent");
-const loadingPercent = document.getElementById("loadingPercent");
-const progressRing = document.getElementById("progressRing");
+
+const loadingScreen =
+    document.getElementById("loadingScreen");
+
+const mainContent =
+    document.getElementById("mainContent");
+
+const loadingPercent =
+    document.getElementById("loadingPercent");
+
+const progressRing =
+    document.getElementById("progressRing");
+
 const circumference = 2 * Math.PI * 55;
 
 progressRing.style.strokeDasharray = circumference;
 progressRing.style.strokeDashoffset = circumference;
 
-const loadingTimer = setInterval(() => {
+const loadingTimer = setInterval(function() {
+
     percent++;
+
     loadingPercent.textContent = percent + "%";
+
     progressRing.style.strokeDashoffset =
         circumference - (percent / 100) * circumference;
 
     if (percent >= 100) {
+
         clearInterval(loadingTimer);
-        setTimeout(() => {
+
+        setTimeout(function() {
+
             loadingScreen.style.display = "none";
             mainContent.classList.add("visible");
+
         }, 500);
     }
+
 }, 35);
 
-// ĐỒNG HỒ
+
+/* ĐỒNG HỒ */
 function updateClock() {
+
     const now = new Date();
+
     document.getElementById("clockTime").textContent =
         now.toLocaleTimeString("vi-VN");
+
     document.getElementById("clockDate").textContent =
         now.toLocaleDateString("vi-VN");
 }
+
 updateClock();
 setInterval(updateClock, 1000);
 
-// THÔNG BÁO UPDATE
+
+/* THÔNG BÁO UPDATE */
 function showUpdate() {
+
     alert("Đang update. Vui lòng quay lại sau nhé!");
+
 }
 
-// MỞ / ĐÓNG PHIÊN BẢN TIKTOK
+
+/* MỞ / ĐÓNG PHIÊN BẢN TIKTOK */
 function toggleChoices(id, button) {
+
     const choices = document.getElementById(id);
+
     choices.classList.toggle("show");
-    button.textContent = choices.classList.contains("show")
+
+    button.textContent =
+        choices.classList.contains("show")
         ? "ẨN CÁC PHIÊN BẢN"
         : "XEM CÁC PHIÊN BẢN";
+
 }
 
-// HIỆU ỨNG MƯA
+
+/* HIỆU ỨNG MƯA */
 const canvas = document.getElementById("rainCanvas");
 const ctx = canvas.getContext("2d");
+
 let drops = [];
 
 function resizeCanvas() {
+
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
+
     drops = [];
 
     const amount = Math.floor(canvas.width / 5);
+
     for (let i = 0; i < amount; i++) {
+
         drops.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
             speed: 2 + Math.random() * 4,
             length: 5 + Math.random() * 12
         });
+
     }
 }
 
 function drawRain() {
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     ctx.strokeStyle = "rgba(22,133,255,0.22)";
     ctx.lineWidth = 1;
 
     for (const drop of drops) {
+
         ctx.beginPath();
+
         ctx.moveTo(drop.x, drop.y);
-        ctx.lineTo(drop.x - 1, drop.y + drop.length);
+
+        ctx.lineTo(
+            drop.x - 1,
+            drop.y + drop.length
+        );
+
         ctx.stroke();
 
         drop.y += drop.speed;
 
         if (drop.y > canvas.height) {
+
             drop.y = -drop.length;
             drop.x = Math.random() * canvas.width;
+
         }
     }
+
     requestAnimationFrame(drawRain);
 }
 
 window.addEventListener("resize", resizeCanvas);
+
 resizeCanvas();
 drawRain();
+
 </script>
 
 </body>
