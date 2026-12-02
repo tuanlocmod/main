@@ -17,7 +17,7 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #ffffff;
+    background: #fff;
     color: #222;
     overflow-x: hidden;
 }
@@ -368,9 +368,8 @@ footer {
     <div class="clock-date" id="clockDate">Đang tải...</div>
 </div>
 
-<!-- MÀN HÌNH LOADING -->
+<!-- LOADING -->
 <div id="loadingScreen">
-
     <div class="loader">
         <svg viewBox="0 0 120 120">
             <circle class="track" cx="60" cy="60" r="55"></circle>
@@ -383,12 +382,10 @@ footer {
 
     <div id="loadingPercent">0%</div>
     <div class="loading-text">LOADING WEBSITE...</div>
-
 </div>
 
 <!-- TRANG CHÍNH -->
 <main id="mainContent">
-
 <div class="container">
 
     <!-- GIỚI THIỆU -->
@@ -414,7 +411,6 @@ footer {
         </p>
 
         <div class="hero-stats">
-
             <div>
                 <strong>500M+</strong>
                 <span>Lượt tải</span>
@@ -429,7 +425,6 @@ footer {
                 <strong>#1</strong>
                 <span>iOS</span>
             </div>
-
         </div>
 
         <a href="#apps" class="hero-button">
@@ -438,7 +433,7 @@ footer {
 
     </section>
 
-    <!-- ỨNG DỤNG -->
+    <!-- DANH SÁCH ỨNG DỤNG -->
     <h2 class="section-title" id="apps">
         DANH SÁCH ỨNG DỤNG
     </h2>
@@ -447,12 +442,8 @@ footer {
 
         <!-- ROBLOX -->
         <div class="app-card">
-
             <h3>DELTA VN</h3>
-
-            <p>
-                Mở liên kết Delta VN dành cho Roblox.
-            </p>
+            <p>Mở liên kết Delta VN dành cho Roblox.</p>
 
             <a class="download-btn"
                href="https://ipas.cc/52m43k"
@@ -460,56 +451,42 @@ footer {
                rel="noopener">
                 TẢI XUỐNG
             </a>
-
         </div>
 
         <!-- AVO ESP -->
         <div class="app-card">
-
             <h3>AVO ESP</h3>
-
             <p>Thông tin ứng dụng AVO ESP.</p>
 
             <button class="download-btn" onclick="showUpdate()">
                 TẢI XUỐNG
             </button>
-
         </div>
 
         <!-- AOV MOD -->
         <div class="app-card">
-
             <h3>AOV MOD</h3>
-
             <p>Phiên bản AOV Mod.</p>
 
             <button class="download-btn" onclick="showUpdate()">
                 TẢI XUỐNG
             </button>
-
         </div>
 
         <!-- AOV CHEAT -->
         <div class="app-card">
-
             <h3>AOV CHEAT</h3>
-
             <p>Thông tin phiên bản AOV.</p>
 
             <button class="download-btn" onclick="showUpdate()">
                 TẢI XUỐNG
             </button>
-
         </div>
 
         <!-- GTIKTOK -->
         <div class="app-card">
-
             <h3>GTIKTOK</h3>
-
-            <p>
-                Chọn phiên bản phù hợp với thiết bị của bạn.
-            </p>
+            <p>Chọn phiên bản phù hợp với thiết bị của bạn.</p>
 
             <button class="download-btn"
                     onclick="toggleChoices('tiktokChoices', this)">
@@ -521,7 +498,7 @@ footer {
                 <p><strong>GTikTok iOS</strong></p>
 
                 <a class="download-btn"
-                   href="https://ipas.cc/r7hbjm"
+                   href="https://ipas.cc/2fhz66"
                    target="_blank"
                    rel="noopener">
                     TẢI XUỐNG iOS
@@ -537,14 +514,12 @@ footer {
                 </a>
 
             </div>
-
         </div>
 
     </div>
 
     <!-- DISCORD -->
     <section class="discord">
-
         <h2>THAM GIA DISCORD</h2>
 
         <p>
@@ -558,7 +533,6 @@ footer {
            rel="noopener">
             JOIN DISCORD
         </a>
-
     </section>
 
     <footer>
@@ -604,11 +578,10 @@ const loadingTimer = setInterval(function() {
         clearInterval(loadingTimer);
 
         setTimeout(function() {
-
             loadingScreen.style.display = "none";
             mainContent.classList.add("visible");
-
         }, 500);
+
     }
 
 }, 35);
@@ -616,7 +589,6 @@ const loadingTimer = setInterval(function() {
 
 /* ĐỒNG HỒ */
 function updateClock() {
-
     const now = new Date();
 
     document.getElementById("clockTime").textContent =
@@ -632,15 +604,12 @@ setInterval(updateClock, 1000);
 
 /* THÔNG BÁO UPDATE */
 function showUpdate() {
-
     alert("Đang update. Vui lòng quay lại sau nhé!");
-
 }
 
 
 /* MỞ / ĐÓNG PHIÊN BẢN TIKTOK */
 function toggleChoices(id, button) {
-
     const choices = document.getElementById(id);
 
     choices.classList.toggle("show");
@@ -649,7 +618,6 @@ function toggleChoices(id, button) {
         choices.classList.contains("show")
         ? "ẨN CÁC PHIÊN BẢN"
         : "XEM CÁC PHIÊN BẢN";
-
 }
 
 
@@ -660,7 +628,6 @@ const ctx = canvas.getContext("2d");
 let drops = [];
 
 function resizeCanvas() {
-
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
 
@@ -669,44 +636,32 @@ function resizeCanvas() {
     const amount = Math.floor(canvas.width / 5);
 
     for (let i = 0; i < amount; i++) {
-
         drops.push({
             x: Math.random() * canvas.width,
             y: Math.random() * canvas.height,
             speed: 2 + Math.random() * 4,
             length: 5 + Math.random() * 12
         });
-
     }
 }
 
 function drawRain() {
-
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     ctx.strokeStyle = "rgba(22,133,255,0.22)";
     ctx.lineWidth = 1;
 
     for (const drop of drops) {
-
         ctx.beginPath();
-
         ctx.moveTo(drop.x, drop.y);
-
-        ctx.lineTo(
-            drop.x - 1,
-            drop.y + drop.length
-        );
-
+        ctx.lineTo(drop.x - 1, drop.y + drop.length);
         ctx.stroke();
 
         drop.y += drop.speed;
 
         if (drop.y > canvas.height) {
-
             drop.y = -drop.length;
             drop.x = Math.random() * canvas.width;
-
         }
     }
 
